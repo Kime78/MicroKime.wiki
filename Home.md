@@ -56,7 +56,9 @@ call reg | Pushes PC to the stack and then jumps to the address calculated by th
 ret | Pops the the stack, and then jumps to the poped value
 |24 bit unused*||0001 1101|
 
-cond | Compares reg1 and reg2 by the condition** stored in the cond** immediate value, if the condition is true, skip the next opcode(pc += 4), if not execute as normal
+cond | Compares reg1 and reg2 by the condition** stored in the cond** immediate value, if the condition is true, skip the next opcode(pc += 4), if not 
+execute as normal
+
 |16 bit unused*||4 bit reg1||4 bit reg2||4 cond** immediate||0001 1110|
 
 MATH INSTRUCTIONS:
