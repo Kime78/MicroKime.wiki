@@ -48,12 +48,15 @@ jmp to reg
 Note: the register and the immediate values will be interpreted as signed (this does pc += reg + imm)
 
 call imm | Pushes PC to the stack and then jumps to the immediate address
+
 |24 bit immediate value||0001 1011|
 
 call reg | Pushes PC to the stack and then jumps to the address calculated by the sum off immediate and register
+
 |20 bit immediate value||4 bit reg||0001 1100|
 
 ret | Pops the the stack, and then jumps to the poped value
+
 |24 bit unused*||0001 1101|
 
 cond | Compares reg1 and reg2 by the condition** stored in the cond** immediate value, if the condition is true, skip the next opcode(pc += 4), if not 
@@ -104,27 +107,35 @@ xor imm to reg
 | 20 bit immediate value||4 bit reg||0001 0000|
 
 lsh imm to reg
+
 | 20 bit immediate value||4 bit reg||0001 0001|
 
 rsh imm to reg
+
 | 20 bit immediate value||4 bit reg||0001 0010|
 
 rl imm to reg
+
 | 20 bit immediate value||4 bit reg||0001 0011|
 
 rr imm to reg
+
 | 20 bit immediate value||4 bit reg||0001 0100|
 
 lsh reg2 to reg1
+
 | 16 bit immediate value||4 bit reg2||4 bit reg1||0001 0101|
 
 rsh reg2 to reg1
+
 | 16 bit immediate value||4 bit reg2||4 bit reg1||0001 0110|
 
 rl reg2 to reg1
+
 | 16 bit immediate value||4 bit reg2||4 bit reg1||0001 0111|
 
 rr reg2 to reg1
+
 | 16 bit immediate value||4 bit reg2||4 bit reg1||0001 1000|
 
 MEMORY INSTRUCTIONS:
@@ -148,12 +159,14 @@ wrt imm (ram[reg] = imm)
 STACK INSTRUCTIONS:
 
 psh | Pushes the registers in the stack
+
 |8 bits unused*|| 16 bit bitmap representing each register(bit 0 represents if reg0 is pushed)||0001 1001|
 
 pop | Pops the registers off the stack
+
 |8 bits unused*|| 16 bit bitmap representing each register(bit 0 represents if reg0 is poped)||0001 1010|
 
-*reading unused bits may yeld random values
+*reading unused bits may yield random values
 
 **condition
 ```
