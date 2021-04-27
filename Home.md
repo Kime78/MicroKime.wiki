@@ -62,7 +62,7 @@ ret | Pops the the stack, and then jumps to the poped value
 cond | Compares reg1 and reg2 by the condition** stored in the cond** immediate value, if the condition is true, skip the next opcode(pc += 4), if not 
 execute as normal
 
-|16 bit unused*||4 bit reg1||4 bit reg2||4 cond** immediate||0001 1110|
+|16 bit unused*||4 cond** immediate||4 bit reg1||4 bit reg2||0001 1110|
 
 MATH INSTRUCTIONS:
 
